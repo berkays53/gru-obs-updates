@@ -1,9 +1,9 @@
 {
-  "versionCode": 122,
-  "minVersionCode": 122,
-  "versionName": "99.0",
+  "versionCode": 123,
+  "minVersionCode": 123,
+  "versionName": "100.0",
   "force": true,
-  "title": "GRÜ OBS v99.0 Yayınlandı",
+  "title": "GRÜ OBS v100.0 Yayınlandı",
   "apkUrl": "https://github.com/berkays53/gru-obs-updates/releases/download/v99.0/gru-obs-v99.0.apk",
   "changelog": [
     "Uygulama içi otomatik güncelleme sistemi eklendi",
