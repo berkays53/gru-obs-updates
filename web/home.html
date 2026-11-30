@@ -908,6 +908,71 @@
     /* === WEATHER_FX_CSS_END === */
   /* === ADVICE_STABLE_CSS === */
     .advice-text { min-height: 30px; }
+  
+    /* === OVERLAY_120FPS_CSS_START === */
+    .drawer-scrim,
+    .sheet-backdrop {
+      contain: strict;
+      will-change: opacity;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    .nav-drawer {
+      contain: layout style paint;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.26s !important;
+    }
+    .nav-drawer.is-open {
+      transform: translate3d(0, 0, 0) !important;
+      visibility: visible !important;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s !important;
+    }
+
+    .bottom-sheet {
+      contain: layout style paint;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform: translate3d(0, 104%, 0) !important;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.26s !important;
+    }
+    .bottom-sheet.is-open {
+      transform: translate3d(0, 0, 0) !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+      transition: transform 0.30s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s !important;
+    }
+
+    .nav-drawer.is-animating,
+    .bottom-sheet.is-animating {
+      will-change: transform;
+    }
+
+    .drawer-scroll,
+    .sheet-body {
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      contain: layout style;
+    }
+
+    /* Overlay açıkken/kayarken arkadaki görünmeyen efektleri geçici dondur */
+    body.gru-overlay-open .hero-card *,
+    body.gru-overlay-open .reveal-section *,
+    body.gru-overlay-open .news-carousel * {
+      animation-play-state: paused !important;
+    }
+    body.gru-overlay-open .weather-glass {
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+    }
+    body.gru-overlay-open .home-scroll,
+    body.gru-overlay-open #homeScroll {
+      pointer-events: none;
+    }
+    /* === OVERLAY_120FPS_CSS_END === */
   </style>
   <link rel="stylesheet" href="nexa_fonts.css" />
   <link rel="stylesheet" href="gru_loader.css" />
@@ -1656,19 +1721,40 @@
         els.appHeader.classList.toggle('is-scrolled', els.homeScroll.scrollTop > 6);
       });
 
-      /* Çekmece */
+      /* Çekmece (GPU 120 FPS) */
+      let _drawerRaf = 0, _drawerAnimT = 0;
+      function _markAnim(el, ms) {
+        if (!el) return;
+        el.classList.add('is-animating');
+        clearTimeout(el._animT);
+        el._animT = setTimeout(() => el.classList.remove('is-animating'), ms);
+      }
+      function _syncOverlayBody() {
+        document.body.classList.toggle('gru-overlay-open', !!(state.drawerOpen || state.sheetOpen));
+      }
       function openDrawer() {
-        closeBottomSheet();
+        if (state.drawerOpen) return;
+        if (state.sheetOpen) closeBottomSheet();
+        cancelAnimationFrame(_drawerRaf);
         state.drawerOpen = true;
-        els.drawerScrim.classList.add('is-open');
-        els.navDrawer.classList.add('is-open');
-        notifyOverlay();
+        _syncOverlayBody();
+        _markAnim(els.navDrawer, 340);
+        _drawerRaf = requestAnimationFrame(() => {
+          els.drawerScrim.classList.add('is-open');
+          els.navDrawer.classList.add('is-open');
+          notifyOverlay();
+        });
       }
       function closeDrawer() {
+        cancelAnimationFrame(_drawerRaf);
+        if (!state.drawerOpen && !els.navDrawer.classList.contains('is-open')) return;
         state.drawerOpen = false;
+        _markAnim(els.navDrawer, 300);
         els.drawerScrim.classList.remove('is-open');
         els.navDrawer.classList.remove('is-open');
         notifyOverlay();
+        clearTimeout(_drawerAnimT);
+        _drawerAnimT = setTimeout(_syncOverlayBody, 270);
       }
       els.hamburgerBtn.addEventListener('click', openDrawer);
       els.closeDrawerBtn.addEventListener('click', closeDrawer);
@@ -1689,7 +1775,7 @@
             else if (nav === 'announcements') openAnnouncementsSheet();
             else if (nav === 'weather') openWeatherSheet();
             else goScreen(nav);
-          }, 140);
+          }, 230);
         });
       });
 
@@ -1900,24 +1986,48 @@
         }, 70);
       });
 
-      /* Bottom Sheet Motoru */
+      /* Bottom Sheet Motoru (Çift rAF ile Takılmasız Açılış) */
+      let _sheetRaf1 = 0, _sheetRaf2 = 0, _sheetCloseT = 0;
       function openBottomSheet(title, subtitle, html, onReady) {
-        closeDrawer();
+        if (state.drawerOpen) closeDrawer();
+        cancelAnimationFrame(_sheetRaf1);
+        cancelAnimationFrame(_sheetRaf2);
+        clearTimeout(_sheetCloseT);
+
+        // 1. Adım: Önce DOM içeriğini hazırla (animasyon başlamadan)
         els.sheetTitle.textContent = title;
         els.sheetSubtitle.textContent = subtitle || '';
         els.sheetBody.innerHTML = html;
         els.sheetBody.scrollTop = 0;
-        state.sheetOpen = true;
-        els.sheetBackdrop.classList.add('is-open');
-        els.bottomSheet.classList.add('is-open');
-        notifyOverlay();
         if (onReady) onReady(els.sheetBody);
+
+        // 2. Adım: GPU katmanını hazırla, içerik yerleşince animasyonu başlat
+        state.sheetOpen = true;
+        _syncOverlayBody();
+        _markAnim(els.bottomSheet, 380);
+        _sheetRaf1 = requestAnimationFrame(() => {
+          _sheetRaf2 = requestAnimationFrame(() => {
+            if (!state.sheetOpen) return;
+            els.sheetBackdrop.classList.add('is-open');
+            els.bottomSheet.classList.add('is-open');
+            notifyOverlay();
+          });
+        });
       }
       function closeBottomSheet() {
+        cancelAnimationFrame(_sheetRaf1);
+        cancelAnimationFrame(_sheetRaf2);
+        if (!state.sheetOpen && !els.bottomSheet.classList.contains('is-open')) return;
         state.sheetOpen = false;
+        _markAnim(els.bottomSheet, 300);
         els.sheetBackdrop.classList.remove('is-open');
         els.bottomSheet.classList.remove('is-open');
         notifyOverlay();
+        clearTimeout(_sheetCloseT);
+        _sheetCloseT = setTimeout(() => {
+          _syncOverlayBody();
+          if (!state.sheetOpen) els.sheetBody.innerHTML = '';
+        }, 280);
       }
       els.sheetBackdrop.addEventListener('click', closeBottomSheet);
       els.closeSheetBtn.addEventListener('click', closeBottomSheet);
