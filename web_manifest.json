@@ -4,8 +4,8 @@
   "maxAppVersionCode": 0,
   "files": {
     "home.html": {
-      "sha256": "1f539cc0dd029a116c3fb592bc0ec2336f76bf60129cbf39081db1770aa509d9",
-      "size": 261429,
+      "sha256": "f9dcf09c073c80408278c9cbc707f6c223da076d93b782aa76f381c77727cb50",
+      "size": 261613,
       "url": "https://raw.githubusercontent.com/berkays53/gru-obs-updates/main/web/home.html"
     }
   }
