@@ -1,0 +1,10 @@
+{
+  "patchVersion": 1,
+  "minAppVersionCode": 124,
+  "files": {
+    "grades.html": {
+      "sha256": "a3f9...",
+      "url": "https://raw.githubusercontent.com/berkays53/gru-obs-updates/main/web/grades.html"
+    }
+  }
+}
