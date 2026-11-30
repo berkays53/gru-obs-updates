@@ -908,255 +908,6 @@
     /* === WEATHER_FX_CSS_END === */
   /* === ADVICE_STABLE_CSS === */
     .advice-text { min-height: 30px; }
-  
-    /* === TICKET_CLASS_CSS_START === */
-    :root {
-      --ticket-notch-bg: #F4F7FC;
-      --ticket-perf: rgba(22, 65, 148, 0.22);
-    }
-    html[data-theme="dark"] {
-      --ticket-notch-bg: #0A101E;
-      --ticket-perf: rgba(148, 163, 184, 0.24);
-    }
-
-    .class-ticket {
-      position: relative;
-      display: flex;
-      align-items: stretch;
-      padding: 0 !important;
-      border-radius: 18px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05), 0 8px 20px -12px rgba(22, 65, 148, 0.16);
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.15s cubic-bezier(0.2, 0, 0, 1);
-    }
-    html[data-theme="dark"] .class-ticket {
-      box-shadow: none;
-    }
-    .class-ticket:active {
-      transform: scale(0.988);
-    }
-
-    /* Sol Kitap Sırtı (90° Dikey Derslik Şeridi) */
-    .ticket-spine {
-      position: relative;
-      width: 56px;
-      flex-shrink: 0;
-      background: #164194;
-      color: #FFFFFF;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 4px;
-      user-select: none;
-      transition: background 0.2s ease;
-    }
-    .class-ticket.is-now .ticket-spine {
-      background: #007632;
-    }
-    .class-ticket.is-empty .ticket-spine {
-      background: #475569;
-    }
-    html[data-theme="dark"] .class-ticket.is-empty .ticket-spine {
-      background: #273244;
-    }
-
-    /* Kitap sırtı ince cilt oluğu */
-    .ticket-spine::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 7px;
-      width: 1px;
-      background: rgba(255, 255, 255, 0.18);
-      pointer-events: none;
-    }
-
-    .ticket-spine-inner {
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      max-height: 156px;
-      overflow: hidden;
-      padding-left: 3px;
-    }
-    .ticket-spine-kicker {
-      font-size: 8.5px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.68);
-      line-height: 1;
-      flex-shrink: 0;
-    }
-    .ticket-spine-sep {
-      width: 3px;
-      height: 3px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.45);
-      flex-shrink: 0;
-    }
-    .ticket-spine-room {
-      font-size: 12.5px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      line-height: 1.1;
-      color: #FFFFFF;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-height: 112px;
-    }
-
-    /* Perfore Kesik Çizgi + Üst/Alt Yarım Daire Bilet Çentikleri */
-    .ticket-seam {
-      position: relative;
-      width: 0;
-      flex-shrink: 0;
-      border-left: 1.5px dashed var(--ticket-perf);
-      z-index: 2;
-    }
-    .ticket-notch {
-      position: absolute;
-      left: 48px;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--ticket-notch-bg);
-      border: 1px solid var(--card-border);
-      z-index: 3;
-      pointer-events: none;
-    }
-    .ticket-notch-top { top: -9px; }
-    .ticket-notch-bottom { bottom: -9px; }
-
-    /* Sağ Bilet Gövdesi */
-    .ticket-body {
-      flex: 1;
-      min-width: 0;
-      padding: 14px 16px 12px 16px;
-      display: flex;
-      flex-direction: column;
-    }
-    .ticket-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .ticket-sec-label {
-      margin: 0;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--text-secondary);
-      letter-spacing: -0.01em;
-    }
-    .ticket-pills {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 6px;
-    }
-    .ticket-pills .pill-navy {
-      font-variant-numeric: tabular-nums;
-      border-radius: 6px;
-      padding: 2px 8px;
-      font-size: 10.5px;
-    }
-    .ticket-pills .pill-green {
-      border-radius: 6px;
-      padding: 2px 8px;
-      font-size: 10.5px;
-    }
-    .ticket-body .class-title {
-      margin: 0 0 8px;
-      font-size: 15.5px;
-      font-weight: 800;
-      line-height: 1.32;
-      letter-spacing: -0.015em;
-      color: var(--text-primary);
-    }
-    .ticket-meta-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      min-width: 0;
-    }
-    .ticket-meta-row #classTimeText {
-      font-weight: 700;
-      color: var(--text-primary);
-      font-variant-numeric: tabular-nums;
-      flex-shrink: 0;
-    }
-    .ticket-meta-row #classRoomText {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-    .ticket-body .progress-track {
-      height: 4px;
-      margin: 12px 0 10px;
-      border-radius: 99px;
-      background: var(--seg-bg);
-      overflow: hidden;
-    }
-    .ticket-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .ticket-link-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 0;
-      border: none;
-      background: transparent;
-      color: var(--accent-text);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .ticket-arrows {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .ticket-arrows.hidden { display: none !important; }
-    .ticket-arrow-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: 1px solid var(--card-border);
-      background: var(--card-subtle-bg);
-      color: var(--text-primary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-    .ticket-counter {
-      min-width: 28px;
-      text-align: center;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
-    }
-    /* === TICKET_CLASS_CSS_END === */
 
     /* === OVERLAY_120FPS_CSS_START === */
     .weather-glass {
@@ -1225,6 +976,407 @@
       }
     }
     /* === OVERLAY_120FPS_CSS_END === */
+  
+    /* === TICKET_CLASS_CSS_START === */
+    :root {
+      --ticket-notch-bg: #F4F7FC;
+      --ticket-strip-bg: #F1F5F9;
+      --ticket-strip-border: rgba(15, 23, 42, 0.07);
+    }
+    html[data-theme="dark"] {
+      --ticket-notch-bg: #0A101E;
+      --ticket-strip-bg: rgba(255, 255, 255, 0.045);
+      --ticket-strip-border: rgba(255, 255, 255, 0.07);
+    }
+
+    .class-ticket {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      width: 100%;
+      height: 184px;
+      padding: 0 !important;
+      border-radius: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 6px 16px -8px rgba(15, 23, 42, 0.12);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s cubic-bezier(0.2, 0, 0, 1);
+    }
+    html[data-theme="dark"] .class-ticket {
+      box-shadow: none;
+    }
+    .class-ticket:active {
+      transform: scale(0.988);
+    }
+
+    /* Sol Kitap Sırtı: 60px sabit, tek ton mat derinlik + sağ kenarda katlama oluğu */
+    .ticket-spine {
+      position: relative;
+      width: 60px;
+      min-width: 60px;
+      max-width: 60px;
+      height: 100%;
+      flex-shrink: 0;
+      background: linear-gradient(180deg, #1A4AA6 0%, #133880 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 4px;
+      box-shadow: inset -8px 0 12px -10px rgba(0, 0, 0, 0.42);
+      user-select: none;
+      overflow: hidden;
+    }
+    .class-ticket.is-now .ticket-spine {
+      background: linear-gradient(180deg, #008539 0%, #006229 100%);
+    }
+    .class-ticket.is-empty .ticket-spine {
+      background: linear-gradient(180deg, #475569 0%, #334155 100%);
+    }
+    html[data-theme="dark"] .class-ticket.is-empty .ticket-spine {
+      background: linear-gradient(180deg, #273244 0%, #1E2736 100%);
+    }
+
+    /* Cilt sırtı ince oluk çizgisi (dikiş değil, kitap sırtı kat izi) */
+    .ticket-spine::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 7px;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.16);
+      pointer-events: none;
+    }
+    /* Sırt-gövde birleşiminde keskin kâğıt ayrım parıltısı */
+    .ticket-spine::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      width: 1px;
+      background: rgba(0, 0, 0, 0.16);
+      pointer-events: none;
+    }
+
+    .ticket-spine-inner {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 148px;
+      max-height: 148px;
+      overflow: hidden;
+      padding-left: 3px;
+    }
+    .ticket-spine-kicker {
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.62);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .ticket-spine-dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.42);
+      flex-shrink: 0;
+    }
+    .ticket-spine-room {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-height: 108px;
+    }
+
+    /* Üst ve Alt Temiz Yarım Daire Bilet Çentikleri (60px birleşimine tam ortalı) */
+    .ticket-notch {
+      position: absolute;
+      left: 53px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--ticket-notch-bg);
+      border: 1px solid var(--card-border);
+      z-index: 4;
+      pointer-events: none;
+    }
+    .ticket-notch-top { top: -8px; }
+    .ticket-notch-bottom { bottom: -8px; }
+
+    /* Sağ Bilet Gövdesi — Her satır sabit yükseklikte, sıfır kayma */
+    .ticket-body {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      padding: 12px 16px 12px 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .ticket-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      height: 24px;
+      flex-shrink: 0;
+      margin-bottom: 6px;
+    }
+    .ticket-head-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .ticket-sec-label {
+      margin: 0;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ticket-code-tag {
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      background: var(--accent-soft-bg);
+      color: var(--accent-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 104px;
+    }
+    .ticket-head .live-badge {
+      height: 22px;
+      padding: 0 8px;
+      font-size: 10.5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sabit 2 satırlık başlık yuvası (40px) — uzun adlarda JS font küçültür */
+    .ticket-title-slot {
+      height: 40px;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+    .ticket-body .class-title {
+      margin: 0;
+      width: 100%;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Biniş Kartı Saat & Derslik Şeridi (sabit 30px) */
+    .ticket-info-strip {
+      height: 30px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 10px;
+      border-radius: 8px;
+      background: var(--ticket-strip-bg);
+      border: 1px solid var(--ticket-strip-border);
+      overflow: hidden;
+      min-width: 0;
+    }
+    .ticket-info-strip #classTimeText {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ticket-strip-div {
+      width: 1px;
+      height: 12px;
+      background: var(--card-border);
+      flex-shrink: 0;
+    }
+    .ticket-info-strip #classRoomText {
+      flex: 1;
+      min-width: 0;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Alt bölge kart tabanına sabitlenir */
+    .ticket-bottom {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .ticket-body .progress-track {
+      height: 3.5px;
+      margin: 0;
+      border-radius: 99px;
+      background: var(--seg-bg);
+      overflow: hidden;
+    }
+    .ticket-foot {
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ticket-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: var(--accent-text);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      cursor: pointer;
+    }
+    .ticket-arrows {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .ticket-arrows.hidden { display: none !important; }
+    .ticket-arrow-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+      background: var(--card-subtle-bg);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .ticket-counter {
+      min-width: 26px;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    /* === TICKET_CLASS_CSS_END === */
+
+    /* === FIXED_BOX_LOCK_CSS_START === */
+    /* Hava durumu tavsiye çubuğu 7 saniyede bir değişirken zıplamasın */
+    .weather-advice-bar {
+      height: 50px !important;
+      min-height: 50px !important;
+      max-height: 50px !important;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+    #weatherAdviceText {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.28;
+      min-width: 0;
+    }
+
+    /* Hava durumu alt metrik çipleri eşit genişlik ve sabit yükseklik */
+    .wx-chip {
+      min-width: 0 !important;
+      overflow: hidden;
+    }
+    .wx-chip * {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Dönen duyuru şeridi tek satır sabit yükseklik */
+    #announcementStripBtn {
+      height: 44px !important;
+      min-height: 44px !important;
+      max-height: 44px !important;
+      overflow: hidden;
+    }
+    #rotatingAnnouncementText {
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      min-width: 0 !important;
+    }
+
+    /* 2x2 Bento kutucukları eşit boyutlu ve metin büyüyünce genişlemez */
+    .bento-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      grid-auto-rows: 1fr !important;
+    }
+    .bento-btn {
+      min-width: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      box-sizing: border-box;
+    }
+    .bento-btn > *,
+    .bento-title,
+    .bento-sub,
+    #bentoAgnoText,
+    #bentoScheduleSub {
+      min-width: 0;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Yemek menüsü satırları genişlemez */
+    #mealListContainer > div {
+      min-width: 0;
+      overflow: hidden;
+    }
+    /* === FIXED_BOX_LOCK_CSS_END === */
   </style>
   <link rel="stylesheet" href="nexa_fonts.css" />
   <link rel="stylesheet" href="gru_loader.css" />
@@ -1477,53 +1629,55 @@
           <div class="ticket-spine" aria-label="Derslik">
             <div class="ticket-spine-inner">
               <span id="classSpineKicker" class="ticket-spine-kicker">DERSLİK</span>
-              <span class="ticket-spine-sep" aria-hidden="true"></span>
+              <span class="ticket-spine-dot" aria-hidden="true"></span>
               <span id="classSpineRoom" class="ticket-spine-room">--</span>
             </div>
           </div>
 
-          <div class="ticket-seam" aria-hidden="true"></div>
           <span class="ticket-notch ticket-notch-top" aria-hidden="true"></span>
           <span class="ticket-notch ticket-notch-bottom" aria-hidden="true"></span>
 
           <div class="ticket-body">
             <div class="ticket-head">
-              <h2 class="ticket-sec-label">Sıradaki Dersiniz</h2>
-              <span id="classStatusBadge" class="live-badge"><span class="live-dot"></span><span id="classStatusText">Kontrol ediliyor</span></span>
+              <div class="ticket-head-left">
+                <h2 class="ticket-sec-label">Sıradaki Ders</h2>
+                <span id="classCodePill" class="ticket-code-tag">PROGRAM</span>
+                <span id="classRoomPill" class="hidden"></span>
+              </div>
+              <span id="classStatusBadge" class="live-badge"><span class="live-dot"></span><span id="classStatusText">Kontrol</span></span>
             </div>
 
-            <div class="ticket-pills">
-              <span id="classCodePill" class="pill-navy">DERS PROGRAMI</span>
-              <span id="classRoomPill" class="pill-green">GÜNCEL</span>
+            <div class="ticket-title-slot">
+              <h3 id="classTitleText" class="class-title">Program kontrol ediliyor</h3>
             </div>
 
-            <h3 id="classTitleText" class="class-title line-clamp-2">Program kontrol ediliyor</h3>
-
-            <div class="ticket-meta-row">
-              <svg width="15" height="15" style="color:var(--text-muted);flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 13.5"/></svg>
+            <div class="ticket-info-strip">
+              <svg width="14" height="14" style="color:var(--text-muted);flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 13.5"/></svg>
               <span id="classTimeText">--:--</span>
-              <span style="opacity:0.35;">•</span>
-              <span id="classRoomText" class="truncate">Lütfen bekleyin</span>
+              <span class="ticket-strip-div" aria-hidden="true"></span>
+              <span id="classRoomText">Lütfen bekleyin</span>
             </div>
 
-            <div class="progress-track">
-              <div id="classProgressFill" class="progress-fill" style="width:15%;"></div>
-            </div>
+            <div class="ticket-bottom">
+              <div class="progress-track">
+                <div id="classProgressFill" class="progress-fill" style="width:15%;"></div>
+              </div>
 
-            <div class="ticket-foot">
-              <button id="openDayScheduleLink" type="button" class="ticket-link-btn">
-                <span id="todayCountLabel">Haftalık Programı Gör</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-              </button>
+              <div class="ticket-foot">
+                <button id="openDayScheduleLink" type="button" class="ticket-link-btn">
+                  <span id="todayCountLabel">Haftalık Programı Gör</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
 
-              <div id="classArrowsWrap" class="ticket-arrows hidden">
-                <button id="prevClassBtn" type="button" class="ticket-arrow-btn" aria-label="Önceki ders">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-                </button>
-                <span id="classCounterLabel" class="ticket-counter">1/1</span>
-                <button id="nextClassBtn" type="button" class="ticket-arrow-btn" aria-label="Sonraki ders">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-                </button>
+                <div id="classArrowsWrap" class="ticket-arrows hidden">
+                  <button id="prevClassBtn" type="button" class="ticket-arrow-btn" aria-label="Önceki ders">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                  </button>
+                  <span id="classCounterLabel" class="ticket-counter">1/1</span>
+                  <button id="nextClassBtn" type="button" class="ticket-arrow-btn" aria-label="Sonraki ders">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -2060,6 +2214,31 @@
         return cleaned || 'BELİRSİZ';
       }
 
+      function fitSpineRoomFont(el, text) {
+        if (!el) return;
+        const len = String(text || '').length;
+        let sz = len <= 7 ? 14 : (len <= 11 ? 12.5 : (len <= 15 ? 11.5 : 10.5));
+        el.style.fontSize = sz + 'px';
+        while (sz > 9.5 && el.scrollHeight > el.clientHeight + 1) {
+          sz -= 0.5;
+          el.style.fontSize = sz + 'px';
+        }
+      }
+
+      function fitTitleSlotFont(el, text) {
+        if (!el) return;
+        const len = String(text || '').length;
+        let sz = len <= 30 ? 15 : (len <= 48 ? 14 : 13);
+        el.style.fontSize = sz + 'px';
+        const slot = el.parentElement;
+        if (slot) {
+          while (sz > 12 && el.scrollHeight > slot.clientHeight + 1) {
+            sz -= 0.5;
+            el.style.fontSize = sz + 'px';
+          }
+        }
+      }
+
       function renderClasses() {
         const spineRoomEl = document.getElementById('classSpineRoom');
         const spineKickerEl = document.getElementById('classSpineKicker');
@@ -2068,12 +2247,17 @@
           els.nextClassCard.classList.remove('is-now');
           els.nextClassCard.classList.add('is-empty');
           if (spineKickerEl) spineKickerEl.textContent = 'DURUM';
-          if (spineRoomEl) spineRoomEl.textContent = 'SERBEST';
+          if (spineRoomEl) {
+            spineRoomEl.textContent = 'SERBEST';
+            fitSpineRoomFont(spineRoomEl, 'SERBEST');
+          }
           els.classStatusText.textContent = 'Serbest';
           els.classStatusBadge.classList.remove('is-now');
           els.classCodePill.textContent = 'BUGÜN';
-          els.classRoomPill.textContent = 'PROGRAM';
-          els.classTitleText.textContent = 'Bugün başka dersiniz yok';
+          if (els.classRoomPill) els.classRoomPill.textContent = 'PROGRAM';
+          const emptyTitle = 'Bugün başka dersiniz yok';
+          els.classTitleText.textContent = emptyTitle;
+          fitTitleSlotFont(els.classTitleText, emptyTitle);
           els.classTimeText.textContent = 'Serbest gün';
           els.classRoomText.textContent = 'Haftalık programı inceleyebilirsiniz';
           els.classProgressFill.style.width = '100%';
@@ -2085,18 +2269,24 @@
 
         const c = state.classes[state.classIdx] || state.classes[0];
         const roomFull = (c.room || '').trim();
+        const spineText = formatSpineRoom(roomFull);
+        const titleText = c.title || 'Ders';
         const isLive = !!c.isNow;
 
         els.nextClassCard.classList.remove('is-empty');
         els.nextClassCard.classList.toggle('is-now', isLive);
         if (spineKickerEl) spineKickerEl.textContent = 'DERSLİK';
-        if (spineRoomEl) spineRoomEl.textContent = formatSpineRoom(roomFull);
+        if (spineRoomEl) {
+          spineRoomEl.textContent = spineText;
+          fitSpineRoomFont(spineRoomEl, spineText);
+        }
 
         els.classStatusText.textContent = c.status || 'Bugün';
         els.classStatusBadge.classList.toggle('is-now', isLive);
         els.classCodePill.textContent = c.code || `DERS ${state.classIdx + 1}`;
-        els.classRoomPill.textContent = isLive ? 'DEVAM EDİYOR' : 'BUGÜN';
-        els.classTitleText.textContent = c.title || 'Ders';
+        if (els.classRoomPill) els.classRoomPill.textContent = isLive ? 'DEVAM EDİYOR' : 'BUGÜN';
+        els.classTitleText.textContent = titleText;
+        fitTitleSlotFont(els.classTitleText, titleText);
         els.classTimeText.textContent = c.time || '--:--';
         els.classRoomText.textContent = roomFull || 'Derslik bilgisi yok';
         els.classProgressFill.style.width = `${Math.max(10, Math.min(100, c.progress || 50))}%`;
@@ -3235,7 +3425,7 @@ void main() {
         setProfile(p) {
           if (!p) return;
           commitTheme(p.darkMode ? 'dark' : 'light', false);
-          if (p.versionName) els.drawerVerText.textContent = `GRÜ OBS • v${p.versionName} • w5`;
+          if (p.versionName) els.drawerVerText.textContent = `GRÜ OBS • v${p.versionName} • w6`;
           if (p.name) {
             els.studentNameText.textContent = p.name;
             state.firstName = p.name.trim().split(/\s+/)[0] || 'Öğrenci';
