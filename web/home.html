@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="tr" data-theme="light">
 <head>
+  <script>document.documentElement.classList.add('gru-page-loading');</script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'self' file:; style-src 'unsafe-inline' 'self' file:; img-src 'self' file: data: https://www.giresun.edu.tr https://giresun.edu.tr; media-src 'self' file: data:; font-src 'self' file: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none';" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Öğrenci Bilgi Sistemi — GRÜ OBS Mobil</title>
@@ -107,7 +109,7 @@
       background: var(--app-bg);
       color: var(--text-primary);
       -webkit-font-smoothing: antialiased;
-      touch-action: manipulation;
+      transition: background 0.42s ease, color 0.32s ease;
     }
 
     .hidden { display: none !important; }
@@ -121,6 +123,7 @@
       display: flex; flex-direction: column;
       isolation: isolate;
       background: var(--app-bg);
+      transition: background 0.42s ease;
     }
 
     /* =========================================================================
@@ -142,6 +145,7 @@
         rgba(22, 65, 148, 0.56) 86%,
         rgba(96, 165, 250, 0.32) 96%,
         rgba(243, 146, 0, 0.22) 100%);
+      box-shadow: 0 0 38px 10px rgba(96, 165, 250, 0.28);
       animation: radialThemeRipple 640ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .theme-ripple-wave.to-light {
@@ -151,6 +155,7 @@
         rgba(253, 224, 71, 0.32) 88%,
         rgba(243, 146, 0, 0.24) 96%,
         rgba(255, 255, 255, 0.2) 100%);
+      box-shadow: 0 0 38px 10px rgba(251, 191, 36, 0.3);
       animation: radialThemeRipple 640ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     @keyframes radialThemeRipple {
@@ -177,7 +182,7 @@
       border-bottom: 1px solid var(--topbar-border);
       box-shadow: 0 6px 20px -14px rgba(15, 23, 42, 0.14);
       flex-shrink: 0;
-      transition: box-shadow 0.2s ease;
+      transition: background 0.4s ease, border-color 0.35s ease, box-shadow 0.3s ease;
     }
     .app-header.is-scrolled { box-shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.24); }
     .header-slot-left { display: flex; align-items: center; justify-content: flex-start; }
@@ -388,12 +393,12 @@
       opacity: 0; transform: translate3d(0, 14px, 0);
       transition: opacity 0.44s var(--ease-spring), transform 0.5s var(--ease-spring);
     }
-    .reveal-section.is-visible { opacity: 1; transform: none; }
+    .reveal-section.is-visible { opacity: 1; transform: translate3d(0, 0, 0); }
 
     .surface-card {
       background: var(--card-bg); border: 1px solid var(--card-border);
       border-radius: 22px; padding: 16px; box-shadow: var(--card-shadow);
-      transition: transform 0.18s var(--ease-spring);
+      transition: transform 0.18s var(--ease-spring), background 0.4s ease;
     }
     .surface-card.is-tappable { cursor: pointer; }
     .surface-card.is-tappable:active { transform: scale(0.985); }
@@ -424,6 +429,7 @@
 
     .weather-glass{position:relative;z-index:2;margin-top:14px;padding:13px 13px 12px;border-radius:28px;cursor:pointer;--rim:rgba(255,255,255,0.14);
       background:linear-gradient(155deg,rgba(255,255,255,.24) 0%,rgba(255,255,255,.06) 52%,rgba(255,255,255,.13) 100%);
+      -webkit-backdrop-filter:blur(10px) saturate(1.7) brightness(1.06);backdrop-filter:blur(10px) saturate(1.7) brightness(1.06);
       box-shadow:inset 0 1px 1.5px rgba(255,255,255,.6),inset 0 0 22px rgba(255,255,255,.10),inset 0 -14px 22px -16px rgba(255,255,255,.35),0 18px 30px -14px rgba(0,0,0,.45);
       transition:transform .55s var(--ease-bounce)}
     .weather-glass > *{position:relative;z-index:2}
@@ -508,40 +514,6 @@
     .class-title { margin: 0; font-size: 16.5px; font-weight: 800; line-height: 1.3; color: var(--text-primary); }
     .class-meta-list { margin-top: 9px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--text-secondary); }
     .class-meta-row { display: flex; align-items: center; gap: 7px; }
-    /* Bilet tarzı derslik kutusu: solda 90° döndürülmüş bilet başı */
-    .class-ticket {
-      --tk-line: rgba(0, 118, 50, 0.30);
-      position: relative; display: flex; align-items: stretch; margin-top: 13px;
-      border-radius: 18px; overflow: hidden; border: 1px solid var(--tk-line);
-      background: rgba(0, 118, 50, 0.09);
-      box-shadow: 0 10px 20px -14px rgba(0, 118, 50, 0.55);
-    }
-    html[data-theme="dark"] .class-ticket { --tk-line: rgba(52, 211, 153, 0.34); background: rgba(16, 185, 129, 0.13); }
-    .ticket-stub {
-      width: 46px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
-      background: linear-gradient(180deg, #007632 0%, #059669 100%);
-      border-right: 2px dashed rgba(255, 255, 255, 0.6);
-    }
-    .ticket-stub-text {
-      writing-mode: vertical-rl; transform: rotate(180deg);
-      font-size: 12px; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase;
-      color: #fff; white-space: nowrap;
-    }
-    .class-ticket::before, .class-ticket::after {
-      content: ''; position: absolute; left: 46px; width: 16px; height: 16px; border-radius: 50%;
-      background: var(--card-bg); border: 1px solid var(--tk-line);
-      transform: translateX(-50%); pointer-events: none;
-    }
-    .class-ticket::before { top: -9px; }
-    .class-ticket::after { bottom: -9px; }
-    .ticket-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 13px 14px 13px 16px; }
-    .ticket-kicker { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); line-height: 1; margin-bottom: 6px; }
-    .ticket-room {
-      font-size: clamp(20px, 6.4vw, 26px); font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; color: var(--text-primary);
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word;
-    }
-    .ticket-pin { flex-shrink: 0; color: #007632; opacity: 0.55; }
-    html[data-theme="dark"] .ticket-pin { color: #34D399; }
     .progress-track { height: 5px; border-radius: 99px; background: var(--seg-bg); overflow: hidden; margin: 13px 0 11px; }
     .progress-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #164194 0%, #007632 55%, #F39200 100%); transition: width 0.4s var(--ease-spring); }
 
@@ -851,6 +823,7 @@
 
 
     /* === WEATHER_FX_CSS_START === */
+    .hero-card { transition: background 0.7s ease; }
     .hero-card > *:not(.hero-wx-layer):not(.hero-orb-orange):not(.hero-orb-emerald) { position: relative; z-index: 3; }
     .hero-card[data-wx] .hero-orb-orange,
     .hero-card[data-wx] .hero-orb-emerald { opacity: 0; }
@@ -894,7 +867,8 @@
 
     /* Sıvı cam hava durumu paneli */
     .weather-glass { position: relative; z-index: 3; margin-top: 14px; padding: 13px 13px 12px; border-radius: 28px; cursor: pointer; --rim: rgba(255,255,255,0.16);
-      background: linear-gradient(155deg, rgba(255,255,255,0.20) 0%, rgba(255,255,255,0.05) 52%, rgba(255,255,255,0.12) 100%), rgba(8, 18, 36, 0.46);
+      background: linear-gradient(155deg, rgba(255,255,255,0.20) 0%, rgba(255,255,255,0.05) 52%, rgba(255,255,255,0.12) 100%), rgba(8, 18, 36, 0.30);
+      -webkit-backdrop-filter: blur(14px) saturate(1.6) brightness(1.05); backdrop-filter: blur(14px) saturate(1.6) brightness(1.05);
       border: none;
       box-shadow: inset 0 1px 1.5px rgba(255,255,255,0.55), inset 0 0 22px rgba(255,255,255,0.08), inset 0 -14px 22px -16px rgba(255,255,255,0.3), 0 18px 30px -14px rgba(0,0,0,0.5);
       transition: transform 0.55s var(--ease-bounce); }
@@ -935,52 +909,325 @@
   /* === ADVICE_STABLE_CSS === */
     .advice-text { min-height: 30px; }
   
-    /* === OVERLAY_SMOOTH_CSS_START === */
+    /* === TICKET_CLASS_CSS_START === */
+    :root {
+      --ticket-notch-bg: #F4F7FC;
+      --ticket-perf: rgba(22, 65, 148, 0.22);
+    }
+    html[data-theme="dark"] {
+      --ticket-notch-bg: #0A101E;
+      --ticket-perf: rgba(148, 163, 184, 0.24);
+    }
+
+    .class-ticket {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      padding: 0 !important;
+      border-radius: 18px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05), 0 8px 20px -12px rgba(22, 65, 148, 0.16);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s cubic-bezier(0.2, 0, 0, 1);
+    }
+    html[data-theme="dark"] .class-ticket {
+      box-shadow: none;
+    }
+    .class-ticket:active {
+      transform: scale(0.988);
+    }
+
+    /* Sol Kitap Sırtı (90° Dikey Derslik Şeridi) */
+    .ticket-spine {
+      position: relative;
+      width: 56px;
+      flex-shrink: 0;
+      background: #164194;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 4px;
+      user-select: none;
+      transition: background 0.2s ease;
+    }
+    .class-ticket.is-now .ticket-spine {
+      background: #007632;
+    }
+    .class-ticket.is-empty .ticket-spine {
+      background: #475569;
+    }
+    html[data-theme="dark"] .class-ticket.is-empty .ticket-spine {
+      background: #273244;
+    }
+
+    /* Kitap sırtı ince cilt oluğu */
+    .ticket-spine::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 7px;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.18);
+      pointer-events: none;
+    }
+
+    .ticket-spine-inner {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      max-height: 156px;
+      overflow: hidden;
+      padding-left: 3px;
+    }
+    .ticket-spine-kicker {
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.68);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .ticket-spine-sep {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      flex-shrink: 0;
+    }
+    .ticket-spine-room {
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      line-height: 1.1;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-height: 112px;
+    }
+
+    /* Perfore Kesik Çizgi + Üst/Alt Yarım Daire Bilet Çentikleri */
+    .ticket-seam {
+      position: relative;
+      width: 0;
+      flex-shrink: 0;
+      border-left: 1.5px dashed var(--ticket-perf);
+      z-index: 2;
+    }
+    .ticket-notch {
+      position: absolute;
+      left: 48px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--ticket-notch-bg);
+      border: 1px solid var(--card-border);
+      z-index: 3;
+      pointer-events: none;
+    }
+    .ticket-notch-top { top: -9px; }
+    .ticket-notch-bottom { bottom: -9px; }
+
+    /* Sağ Bilet Gövdesi */
+    .ticket-body {
+      flex: 1;
+      min-width: 0;
+      padding: 14px 16px 12px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+    .ticket-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .ticket-sec-label {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      letter-spacing: -0.01em;
+    }
+    .ticket-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .ticket-pills .pill-navy {
+      font-variant-numeric: tabular-nums;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 10.5px;
+    }
+    .ticket-pills .pill-green {
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 10.5px;
+    }
+    .ticket-body .class-title {
+      margin: 0 0 8px;
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.32;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+    .ticket-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      min-width: 0;
+    }
+    .ticket-meta-row #classTimeText {
+      font-weight: 700;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .ticket-meta-row #classRoomText {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .ticket-body .progress-track {
+      height: 4px;
+      margin: 12px 0 10px;
+      border-radius: 99px;
+      background: var(--seg-bg);
+      overflow: hidden;
+    }
+    .ticket-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ticket-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: var(--accent-text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ticket-arrows {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ticket-arrows.hidden { display: none !important; }
+    .ticket-arrow-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+      background: var(--card-subtle-bg);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .ticket-counter {
+      min-width: 28px;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    /* === TICKET_CLASS_CSS_END === */
+
+    /* === OVERLAY_120FPS_CSS_START === */
+    .weather-glass {
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+      background: linear-gradient(155deg, rgba(255,255,255,0.22) 0%, rgba(16,32,64,0.42) 55%, rgba(12,24,48,0.52) 100%) !important;
+    }
+    .weather-icon-box {
+      filter: none !important;
+    }
+
     .drawer-scrim,
     .sheet-backdrop {
       contain: strict;
-      visibility: hidden; opacity: 0; pointer-events: none;
-      transition: opacity 0.2s cubic-bezier(0.2, 0.9, 0.2, 1), visibility 0s linear 0.2s;
-    }
-    .drawer-scrim.is-open,
-    .sheet-backdrop.is-open {
-      visibility: visible; opacity: 1; pointer-events: auto;
-      transition: opacity 0.2s cubic-bezier(0.2, 0.9, 0.2, 1), visibility 0s linear 0s;
+      will-change: opacity;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transition: opacity 0.18s cubic-bezier(0.16, 1, 0.3, 1) !important;
     }
 
     .nav-drawer {
       contain: layout style paint;
       visibility: visible !important;
       will-change: transform;
-      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
       box-shadow: none !important;
       pointer-events: none;
-      transform: translate3d(-108%, 0, 0) !important;
-      transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.2, 1) !important;
+      transform: translate3d(-105%, 0, 0) !important;
+      transition: transform 0.20s cubic-bezier(0.16, 1, 0.3, 1) !important;
     }
-    .nav-drawer.is-open { transform: translate3d(0, 0, 0) !important; pointer-events: auto !important; }
+    .nav-drawer.is-open {
+      transform: translate3d(0, 0, 0) !important;
+      pointer-events: auto !important;
+      box-shadow: none !important;
+    }
 
     .bottom-sheet {
       contain: layout style paint;
       visibility: visible !important;
       will-change: transform;
-      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
       box-shadow: none !important;
       pointer-events: none;
-      transform: translate3d(0, calc(100% + 48px), 0) !important;
-      transition: transform 0.23s cubic-bezier(0.2, 0.9, 0.2, 1) !important;
+      transform: translate3d(0, 105%, 0) !important;
+      transition: transform 0.21s cubic-bezier(0.16, 1, 0.3, 1) !important;
     }
-    .bottom-sheet.is-open { transform: translate3d(0, 0, 0) !important; pointer-events: auto !important; }
-
-    .drawer-scroll, .sheet-body { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; contain: layout style; }
-
-    /* Görünmeyen / duraklatılmış alanlarda SVG animasyonlarını durdur */
-    .hero-card.fx-paused .wxi-spin, .hero-card.fx-paused .wxi-fall, .hero-card.fx-paused .wxi-flick,
-    .bottom-sheet:not(.is-open) .wxi-spin, .bottom-sheet:not(.is-open) .wxi-fall, .bottom-sheet:not(.is-open) .wxi-flick {
-      animation-play-state: paused;
+    .bottom-sheet.is-open {
+      transform: translate3d(0, 0, 0) !important;
+      pointer-events: auto !important;
+      box-shadow: none !important;
     }
-    /* === OVERLAY_SMOOTH_CSS_END === */
+
+    .drawer-scroll,
+    .sheet-body {
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      contain: layout style;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nav-drawer, .bottom-sheet, .drawer-scrim, .sheet-backdrop {
+        transition-duration: 0.01ms !important;
+      }
+    }
+    /* === OVERLAY_120FPS_CSS_END === */
   </style>
+  <link rel="stylesheet" href="nexa_fonts.css" />
+  <link rel="stylesheet" href="gru_loader.css" />
 </head>
 <body>
   <div id="appViewport">
@@ -1041,7 +1288,7 @@
           <div class="student-id-top">
             <div class="student-portrait-frame">
               <div class="student-portrait-inner">
-                <img id="studentPortraitImg" decoding="async" src="" alt="Öğrenci Fotoğrafı" class="student-portrait-img hidden" />
+                <img id="studentPortraitImg" src="" alt="Öğrenci Fotoğrafı" class="student-portrait-img hidden" />
                 <svg id="studentPortraitFallback" style="width:100%;height:100%;" viewBox="0 0 70 84" fill="none">
                   <defs>
                     <linearGradient id="idBgGrad" x1="35" y1="0" x2="35" y2="84" gradientUnits="userSpaceOnUse">
@@ -1226,50 +1473,58 @@
 
       <!-- BÖLÜM 2: SIRADAKİ DERSİNİZ -->
       <section class="reveal-section">
-        <div id="nextClassCard" class="surface-card is-tappable">
-          <div class="sec-head">
-            <div class="sec-title-wrap">
-              <span class="sec-bar" style="background:var(--gru-navy);"></span>
-              <h2 class="sec-title">Sıradaki Dersiniz</h2>
-            </div>
-            <span id="classStatusBadge" class="live-badge"><span class="live-dot"></span><span id="classStatusText">Kontrol ediliyor</span></span>
-          </div>
-
-          <div class="class-pills">
-            <span id="classCodePill" class="pill-navy">DERS PROGRAMI</span>
-            <span id="classRoomPill" class="pill-green">GÜNCEL</span>
-          </div>
-
-          <h3 id="classTitleText" class="class-title">Program kontrol ediliyor...</h3>
-
-          <div class="class-meta-list">
-            <div class="class-meta-row">
-              <svg width="14" height="14" style="color:var(--accent-text);flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              <span id="classTimeText" style="font-weight:700;">--:--</span>
+        <div id="nextClassCard" class="class-ticket is-tappable">
+          <div class="ticket-spine" aria-label="Derslik">
+            <div class="ticket-spine-inner">
+              <span id="classSpineKicker" class="ticket-spine-kicker">DERSLİK</span>
+              <span class="ticket-spine-sep" aria-hidden="true"></span>
+              <span id="classSpineRoom" class="ticket-spine-room">--</span>
             </div>
           </div>
 
-          <div id="classRoomBox" class="class-ticket">
-            <div class="ticket-stub"><span id="classRoomLabel" class="ticket-stub-text">Derslik</span></div>
-            <div class="ticket-main">
-              <div style="min-width:0;flex:1;">
-                <div id="classRoomKick" class="ticket-kicker">Dersin yapılacağı salon</div>
-                <div id="classRoomText" class="ticket-room">Lütfen bekleyin</div>
+          <div class="ticket-seam" aria-hidden="true"></div>
+          <span class="ticket-notch ticket-notch-top" aria-hidden="true"></span>
+          <span class="ticket-notch ticket-notch-bottom" aria-hidden="true"></span>
+
+          <div class="ticket-body">
+            <div class="ticket-head">
+              <h2 class="ticket-sec-label">Sıradaki Dersiniz</h2>
+              <span id="classStatusBadge" class="live-badge"><span class="live-dot"></span><span id="classStatusText">Kontrol ediliyor</span></span>
+            </div>
+
+            <div class="ticket-pills">
+              <span id="classCodePill" class="pill-navy">DERS PROGRAMI</span>
+              <span id="classRoomPill" class="pill-green">GÜNCEL</span>
+            </div>
+
+            <h3 id="classTitleText" class="class-title line-clamp-2">Program kontrol ediliyor</h3>
+
+            <div class="ticket-meta-row">
+              <svg width="15" height="15" style="color:var(--text-muted);flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 13.5"/></svg>
+              <span id="classTimeText">--:--</span>
+              <span style="opacity:0.35;">•</span>
+              <span id="classRoomText" class="truncate">Lütfen bekleyin</span>
+            </div>
+
+            <div class="progress-track">
+              <div id="classProgressFill" class="progress-fill" style="width:15%;"></div>
+            </div>
+
+            <div class="ticket-foot">
+              <button id="openDayScheduleLink" type="button" class="ticket-link-btn">
+                <span id="todayCountLabel">Haftalık Programı Gör</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+
+              <div id="classArrowsWrap" class="ticket-arrows hidden">
+                <button id="prevClassBtn" type="button" class="ticket-arrow-btn" aria-label="Önceki ders">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <span id="classCounterLabel" class="ticket-counter">1/1</span>
+                <button id="nextClassBtn" type="button" class="ticket-arrow-btn" aria-label="Sonraki ders">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
               </div>
-              <svg class="ticket-pin" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-            </div>
-          </div>
-
-          <div class="progress-track"><div id="classProgressFill" class="progress-fill" style="width: 35%;"></div></div>
-
-          <div class="card-bottom-row">
-            <button id="openDayScheduleLink" type="button" class="text-link-btn">
-              <span id="todayCountLabel">Haftalık Program</span><span>›</span>
-            </button>
-            <div id="classArrowsWrap" class="arrow-controls hidden">
-              <span id="classCounterLabel" style="font-size:11px;font-weight:700;color:var(--text-muted);margin-right:3px;">1/1</span>
-              <button id="prevClassBtn" type="button" class="mini-arrow-btn" aria-label="Önceki"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg></button>
-              <button id="nextClassBtn" type="button" class="mini-arrow-btn" aria-label="Sonraki"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg></button>
             </div>
           </div>
         </div>
@@ -1565,8 +1820,6 @@
         toastTimer: null,
       };
 
-      const fxCtl = { heroVisible: true, newsVisible: true, scrolling: false, holdUntil: 0 };
-
       function notifyOverlay() {
         if (BRIDGE && BRIDGE.setOverlayOpen) BRIDGE.setOverlayOpen(state.drawerOpen || state.sheetOpen);
       }
@@ -1719,13 +1972,12 @@
       }
       els.cycleAdviceBtn.addEventListener('click', cycleWeatherAdvice);
       setInterval(() => {
-        if (fxCtl.heroVisible && !document.hidden && !state.drawerOpen && !state.sheetOpen) cycleWeatherAdvice();
+        if (!state.drawerOpen && !state.sheetOpen) cycleWeatherAdvice();
       }, 7000);
 
       /* Dönen Duyuru Şeridi */
       setInterval(() => {
         if (!state.announcements.length) return;
-        if (!fxCtl.heroVisible || document.hidden || state.drawerOpen || state.sheetOpen) return;
         state.annIdx = (state.annIdx + 1) % state.announcements.length;
         els.rotatingAnnouncementText.classList.add('is-switching');
         setTimeout(() => {
@@ -1734,25 +1986,18 @@
         }, 220);
       }, 4500);
 
-      let _scrRaf = 0, _scrEnd = 0;
       els.homeScroll.addEventListener('scroll', () => {
-        if (!_scrRaf) _scrRaf = requestAnimationFrame(() => {
-          _scrRaf = 0;
-          els.appHeader.classList.toggle('is-scrolled', els.homeScroll.scrollTop > 6);
-        });
-        if (!fxCtl.scrolling) { fxCtl.scrolling = true; syncFx(); }
-        clearTimeout(_scrEnd);
-        _scrEnd = setTimeout(() => { fxCtl.scrolling = false; syncFx(); }, 150);
-      }, { passive: true });
+        els.appHeader.classList.toggle('is-scrolled', els.homeScroll.scrollTop > 6);
+      });
 
       /* Çekmece (v4 GPU 120 FPS) */
       let _drawerRaf = 0, _slideTimer = 0;
       function _beginSlide(ms) {
-        const d = (ms || 260) + 60;
-        fxCtl.holdUntil = performance.now() + d;
+        document.documentElement.classList.add('gru-sliding');
         clearTimeout(_slideTimer);
-        _slideTimer = setTimeout(syncFx, d + 20);
-        syncFx();
+        _slideTimer = setTimeout(() => {
+          document.documentElement.classList.remove('gru-sliding');
+        }, ms || 260);
       }
       function openDrawer() {
         if (state.drawerOpen) return;
@@ -1760,11 +2005,11 @@
         cancelAnimationFrame(_drawerRaf);
         state.drawerOpen = true;
         _beginSlide(280);
+        notifyOverlay();
         _drawerRaf = requestAnimationFrame(() => {
           if (!state.drawerOpen) return;
           els.drawerScrim.classList.add('is-open');
           els.navDrawer.classList.add('is-open');
-          notifyOverlay();
         });
       }
       function closeDrawer() {
@@ -1807,33 +2052,53 @@
       els.openWeeklyMenuBtn.addEventListener('click', () => goScreen('menu'));
 
       /* Sıradaki Dersiniz */
+      function formatSpineRoom(raw) {
+        const cleaned = String(raw || '')
+          .replace(/^\s*(derslik|salon|oda|yer)\s*[:\-]?\s*/i, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+        return cleaned || 'BELİRSİZ';
+      }
+
       function renderClasses() {
+        const spineRoomEl = document.getElementById('classSpineRoom');
+        const spineKickerEl = document.getElementById('classSpineKicker');
+
         if (!state.classes.length) {
+          els.nextClassCard.classList.remove('is-now');
+          els.nextClassCard.classList.add('is-empty');
+          if (spineKickerEl) spineKickerEl.textContent = 'DURUM';
+          if (spineRoomEl) spineRoomEl.textContent = 'SERBEST';
           els.classStatusText.textContent = 'Serbest';
           els.classStatusBadge.classList.remove('is-now');
           els.classCodePill.textContent = 'BUGÜN';
           els.classRoomPill.textContent = 'PROGRAM';
           els.classTitleText.textContent = 'Bugün başka dersiniz yok';
-          els.classTimeText.textContent = 'İyi dinlenmeler!';
-          els.classRoomText.textContent = '';
-          const _rb0 = document.getElementById('classRoomBox'); if (_rb0) _rb0.classList.add('hidden');
+          els.classTimeText.textContent = 'Serbest gün';
+          els.classRoomText.textContent = 'Haftalık programı inceleyebilirsiniz';
           els.classProgressFill.style.width = '100%';
           els.todayCountLabel.textContent = 'Haftalık Programı Gör';
           els.bentoScheduleSub.textContent = 'Bugün ders yok';
           els.classArrowsWrap.classList.add('hidden');
           return;
         }
+
         const c = state.classes[state.classIdx] || state.classes[0];
+        const roomFull = (c.room || '').trim();
+        const isLive = !!c.isNow;
+
+        els.nextClassCard.classList.remove('is-empty');
+        els.nextClassCard.classList.toggle('is-now', isLive);
+        if (spineKickerEl) spineKickerEl.textContent = 'DERSLİK';
+        if (spineRoomEl) spineRoomEl.textContent = formatSpineRoom(roomFull);
+
         els.classStatusText.textContent = c.status || 'Bugün';
-        els.classStatusBadge.classList.toggle('is-now', !!c.isNow);
+        els.classStatusBadge.classList.toggle('is-now', isLive);
         els.classCodePill.textContent = c.code || `DERS ${state.classIdx + 1}`;
-        els.classRoomPill.textContent = c.isNow ? 'DEVAM EDİYOR' : 'BUGÜN';
+        els.classRoomPill.textContent = isLive ? 'DEVAM EDİYOR' : 'BUGÜN';
         els.classTitleText.textContent = c.title || 'Ders';
         els.classTimeText.textContent = c.time || '--:--';
-        els.classRoomText.textContent = c.room || 'Derslik bilgisi yok';
-        const _rb = document.getElementById('classRoomBox'); if (_rb) _rb.classList.remove('hidden');
-        const _rl = document.getElementById('classRoomLabel'); if (_rl) _rl.textContent = c.isNow ? 'Şu An' : 'Derslik';
-        const _rk = document.getElementById('classRoomKick'); if (_rk) _rk.textContent = c.isNow ? 'Ders şu an burada' : 'Dersin yapılacağı salon';
+        els.classRoomText.textContent = roomFull || 'Derslik bilgisi yok';
         els.classProgressFill.style.width = `${Math.max(10, Math.min(100, c.progress || 50))}%`;
         els.todayCountLabel.textContent = `Bugünkü Program (${state.classes.length})`;
         els.bentoScheduleSub.textContent = `Bugün ${state.classes.length} Ders`;
@@ -1981,7 +2246,7 @@
       function startAutoSlide() {
         if (state.autoSlideTimer) clearInterval(state.autoSlideTimer);
         state.autoSlideTimer = setInterval(() => {
-          if (state.drawerOpen || state.sheetOpen || state.news.length < 2 || !fxCtl.newsVisible || document.hidden) return;
+          if (state.drawerOpen || state.sheetOpen || state.news.length < 2) return;
           scrollToNews((state.activeNewsIdx + 1) % Math.min(state.news.length, 10));
         }, 5000);
       }
@@ -2016,25 +2281,26 @@
         if (state.drawerOpen) closeDrawer();
         cancelAnimationFrame(_sheetRaf1);
         cancelAnimationFrame(_sheetRaf2);
+
+        const sig = title + '|' + (subtitle || '') + '|' + html;
+        if (_lastSheetSig !== sig || !els.sheetBody.childElementCount) {
+          els.sheetTitle.textContent = title;
+          els.sheetSubtitle.textContent = subtitle || '';
+          els.sheetBody.innerHTML = html;
+          _lastSheetSig = sig;
+          if (onReady) onReady(els.sheetBody);
+        }
+        els.sheetBody.scrollTop = 0;
+
         state.sheetOpen = true;
         _beginSlide(300);
-        /* İçerik DOM'a ilk karede, açılış animasyonu bir sonraki karede başlar: dokunma anında ana iş parçacığı boş kalır */
+        notifyOverlay();
+
         _sheetRaf1 = requestAnimationFrame(() => {
-          if (!state.sheetOpen) return;
-          const sig = title + '|' + (subtitle || '') + '|' + html;
-          if (_lastSheetSig !== sig || !els.sheetBody.childElementCount) {
-            els.sheetTitle.textContent = title;
-            els.sheetSubtitle.textContent = subtitle || '';
-            els.sheetBody.innerHTML = html;
-            _lastSheetSig = sig;
-            if (onReady) onReady(els.sheetBody);
-          }
-          els.sheetBody.scrollTop = 0;
           _sheetRaf2 = requestAnimationFrame(() => {
             if (!state.sheetOpen) return;
             els.sheetBackdrop.classList.add('is-open');
             els.bottomSheet.classList.add('is-open');
-            notifyOverlay();
           });
         });
       }
@@ -2178,28 +2444,19 @@
       }
       /* === ANN_SECTION_JS_END === */
 
-      /* Sıvı cam: parmağı izleyen ışık yansıması (rAF ile sınırlı, rect önbellekli) */
+      /* Sıvı cam: parmağı izleyen ışık yansıması */
       document.querySelectorAll('.bento-btn').forEach((el) => {
-        let rect = null, px = 0, py = 0, raf = 0;
-        const paint = () => {
-          raf = 0;
-          if (!rect || !rect.width) return;
-          el.style.setProperty('--mx', ((px - rect.left) / rect.width * 100).toFixed(1) + '%');
-          el.style.setProperty('--my', ((py - rect.top) / rect.height * 100).toFixed(1) + '%');
+        const mv = (e) => {
+          const r = el.getBoundingClientRect();
+          el.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+          el.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+          el.classList.add('lq-on');
         };
-        const move = (e) => {
-          if (!rect) { rect = el.getBoundingClientRect(); el.classList.add('lq-on'); }
-          px = e.clientX; py = e.clientY;
-          if (!raf) raf = requestAnimationFrame(paint);
-        };
-        const end = () => {
-          rect = null;
-          if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        el.addEventListener('pointerdown', mv);
+        el.addEventListener('pointermove', mv);
+        ['pointerup', 'pointercancel', 'pointerleave'].forEach((t) => el.addEventListener(t, () => {
           el.classList.remove('lq-on'); el.style.removeProperty('--mx'); el.style.removeProperty('--my');
-        };
-        el.addEventListener('pointerdown', move, { passive: true });
-        el.addEventListener('pointermove', move, { passive: true });
-        ['pointerup', 'pointercancel', 'pointerleave'].forEach((t) => el.addEventListener(t, end, { passive: true }));
+        }));
       });
 
       /* === WEATHER_FX_JS_START === */
@@ -2399,7 +2656,7 @@ void main() {
         let photoOK = false;
         let cv = null, gl = null, prog = null, tex = null, bgCv = null;
         let U = {};
-        let raf = 0, active = false, key = '', scene = null, onFailCb = null, running = true;
+        let raf = 0, active = false, key = '', scene = null, onFailCb = null;
         let T = Math.random() * 120, last = 0, q = 1, slow = 0, ro = null, dirty = true;
 
         photo.onload = () => { photoOK = true; if (active) uploadBg(); };
@@ -2492,7 +2749,7 @@ void main() {
 
         function sizeCanvas() {
           const r = cv.getBoundingClientRect();
-          const dpr = Math.min(window.devicePixelRatio || 1, 1) * q;
+          const dpr = Math.min(window.devicePixelRatio || 1, 1.5) * q;
           const w = Math.max(120, Math.round((r.width || 330) * dpr));
           const h = Math.max(120, Math.round((r.height || 290) * dpr));
           if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
@@ -2502,14 +2759,13 @@ void main() {
         function frame(now) {
           if (!active) return;
           raf = requestAnimationFrame(frame);
-          if (last && now - last < 31) return; /* ~30 FPS sınırı */
           const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
           last = now;
           if (document.hidden || !gl || gl.isContextLost()) return;
           T += dt;
           if (dirty) sizeCanvas();
           // Yavaş cihazda çözünürlüğü kendiliğinden düşür
-          if (dt > 0.056) { if (++slow > 50 && q > 0.5) { q *= 0.75; slow = 0; dirty = true; } } else if (slow > 0) slow--;
+          if (dt > 0.042) { if (++slow > 50 && q > 0.5) { q *= 0.75; slow = 0; dirty = true; } } else if (slow > 0) slow--;
           gl.viewport(0, 0, cv.width, cv.height);
           gl.useProgram(prog);
           gl.activeTexture(gl.TEXTURE0);
@@ -2551,23 +2807,18 @@ void main() {
             canvas._ro = new ResizeObserver(() => { dirty = true; });
             canvas._ro.observe(canvas);
           }
-          if (running) raf = requestAnimationFrame(frame);
+          raf = requestAnimationFrame(frame);
           return true;
         }
 
-        function setRunning(r) {
-          running = r;
-          if (!r) { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
-          else if (active && !raf) { last = 0; raf = requestAnimationFrame(frame); }
-        }
-        return { start, stop: teardown, setRunning };
+        return { start, stop: teardown };
       })();
 
       /* =========================================================================
          2D Atmosfer Motoru (Güneşli / Gece / Bulutlu / Sis / Kar + Fırtına Şimşeği)
          ========================================================================= */
       const WxAtmo2DEngine = (() => {
-        let rafId = 0, lastNow = 0, canvas = null, ctx = null, active = false, running = true;
+        let rafId = 0, lastNow = 0, canvas = null, ctx = null, active = false;
         let W = 360, H = 300;
         let scene = { type: 'partly-day', heavy: false };
         let mode = 'full';
@@ -2584,7 +2835,7 @@ void main() {
           const nw = Math.round(rect.width);
           const nh = Math.round(rect.height);
           if (!force && Math.abs(nw - W) < 6 && Math.abs(nh - H) < 6) return;
-          const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
           W = nw; H = nh;
           canvas.width = Math.round(W * dpr);
           canvas.height = Math.round(H * dpr);
@@ -2683,9 +2934,7 @@ void main() {
 
         function loop(now) {
           if (!active) return;
-          rafId = requestAnimationFrame(loop);
           if (!lastNow) lastNow = now;
-          else if (now - lastNow < 31) return; /* ~30 FPS sınırı */
           const dt = document.hidden ? 0 : Math.min(0.05, Math.max(0.004, (now - lastNow) / 1000));
           lastNow = now;
 
@@ -2842,6 +3091,7 @@ void main() {
               }
             }
           }
+          rafId = requestAnimationFrame(loop);
         }
 
         function start(sc, runMode) {
@@ -2867,7 +3117,7 @@ void main() {
           }
           currentKey = key;
           seed(sc, m);
-          if (!active) { active = true; lastNow = 0; if (running) rafId = requestAnimationFrame(loop); }
+          if (!active) { active = true; lastNow = 0; rafId = requestAnimationFrame(loop); }
         }
 
         function stop() {
@@ -2877,12 +3127,7 @@ void main() {
           if (canvas) canvas.classList.add('hidden');
         }
 
-        function setRunning(r) {
-          running = r;
-          if (!r) { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } }
-          else if (active && !rafId) { lastNow = 0; rafId = requestAnimationFrame(loop); }
-        }
-        return { start, stop, setRunning };
+        return { start, stop };
       })();
 
       function applyHeroWeatherScene(w) {
@@ -2906,32 +3151,6 @@ void main() {
           GitHubRaindropFX.stop();
           WxAtmo2DEngine.start(sc, 'full');
         }
-      }
-
-      /* FX yöneticisi: menü/pencere açıkken, kaydırırken ve hero ekran dışındayken animasyonları durdurur */
-      let _fxRunning = true;
-      function syncFx() {
-        const run = fxCtl.heroVisible && !fxCtl.scrolling && !state.drawerOpen && !state.sheetOpen
-          && !document.hidden && performance.now() >= fxCtl.holdUntil;
-        if (run === _fxRunning) return;
-        _fxRunning = run;
-        const card = document.querySelector('.hero-card');
-        if (card) card.classList.toggle('fx-paused', !run);
-        GitHubRaindropFX.setRunning(run);
-        WxAtmo2DEngine.setRunning(run);
-      }
-      document.addEventListener('visibilitychange', syncFx);
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver((entries) => {
-          entries.forEach((en) => {
-            if (en.target === els.newsCarousel) fxCtl.newsVisible = en.isIntersecting;
-            else fxCtl.heroVisible = en.isIntersecting;
-          });
-          syncFx();
-        });
-        const hc = document.querySelector('.hero-card');
-        if (hc) io.observe(hc);
-        io.observe(els.newsCarousel);
       }
 
       /* Fakülte konumuna göre canlı hava durumu (Open-Meteo) */
@@ -3016,7 +3235,7 @@ void main() {
         setProfile(p) {
           if (!p) return;
           commitTheme(p.darkMode ? 'dark' : 'light', false);
-          if (p.versionName) els.drawerVerText.textContent = `GRÜ OBS • v${p.versionName} • w4`;
+          if (p.versionName) els.drawerVerText.textContent = `GRÜ OBS • v${p.versionName} • w5`;
           if (p.name) {
             els.studentNameText.textContent = p.name;
             state.firstName = p.name.trim().split(/\s+/)[0] || 'Öğrenci';
@@ -3120,5 +3339,6 @@ void main() {
       });
     })();
   </script>
+  <script src="gru_loader.js"></script>
 </body>
 </html>
