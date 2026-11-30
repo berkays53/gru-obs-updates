@@ -976,7 +976,6 @@
       }
     }
     /* === OVERLAY_120FPS_CSS_END === */
-
     /* === FIXED_BOX_LOCK_CSS_START === */
     /* Hava durumu tavsiye çubuğu sabit 50px */
     .weather-advice-bar {
@@ -995,7 +994,7 @@
       min-width: 0;
     }
 
-    /* Hava durumu alt metrik çipleri eşit genişlik + sabit yükseklik */
+    /* Hava durumu alt metrik çipleri: eşit genişlik, dikeyde kesme yok */
     .wx-metrics-row,
     .weather-metrics {
       display: grid !important;
@@ -1003,14 +1002,9 @@
     }
     .wx-chip {
       min-width: 0 !important;
-      height: 54px !important;
+      height: auto !important;
+      min-height: 54px;
       box-sizing: border-box;
-      overflow: hidden;
-    }
-    .wx-chip * {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     /* Dönen duyuru şeridi tek satır sabit 44px */
@@ -1027,23 +1021,31 @@
       min-width: 0 !important;
     }
 
-    /* 2x2 Bento kutucukları eşit boyutlu, metin uzasa da genişlemez */
+    /* 2x2 Bento: eşit kolon ve satır boyu, ikonlar kesilmeden sadece metin kırpılır */
     .bento-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      grid-auto-rows: 92px !important;
+      grid-auto-rows: 1fr !important;
     }
     .bento-btn {
       min-width: 0 !important;
       width: 100% !important;
-      height: 92px !important;
+      height: 100% !important;
+      min-height: 128px !important;
       box-sizing: border-box;
-      overflow: hidden;
     }
-    .bento-btn > *,
+    .bento-btn .bento-top,
+    .bento-btn .bento-head,
+    .bento-btn .bento-icon,
+    .bento-btn .bento-ico,
+    .bento-btn svg {
+      flex-shrink: 0 !important;
+      overflow: visible !important;
+    }
     .bento-title,
     .bento-sub,
     #bentoAgnoText,
     #bentoScheduleSub {
+      display: block;
       min-width: 0;
       max-width: 100%;
       white-space: nowrap;
@@ -1051,22 +1053,13 @@
       text-overflow: ellipsis;
     }
 
-    /* Yemek menüsü satırları sabit 52px */
-    #mealListContainer > div {
-      min-width: 0;
-      min-height: 52px;
-      max-height: 56px;
-      box-sizing: border-box;
-      overflow: hidden;
-    }
-    #mealListContainer > div * {
-      min-width: 0;
-    }
-
-    /* Duyurular kartı ve haber kartları taşmayı önler */
+    /* Yemek menüsü ve duyuru satırları yatayda taşmaz, dikeyde kesilmez */
+    #mealListContainer > div,
     #announcementsCardList > * {
       min-width: 0;
-      overflow: hidden;
+      height: auto !important;
+      max-height: none !important;
+      box-sizing: border-box;
     }
     .news-card,
     .news-slide {
@@ -3647,7 +3640,7 @@ void main() {
         setProfile(p) {
           if (!p) return;
           commitTheme(p.darkMode ? 'dark' : 'light', false);
-          if (p.versionName) els.drawerVerText.textContent = `GRÜ OBS • v${p.versionName} • w8`;
+          if (p.versionName) els.drawerVerText.textContent = `GRÜ OBS • v${p.versionName} • w9`;
           if (p.name) {
             els.studentNameText.textContent = p.name;
             state.firstName = p.name.trim().split(/\s+/)[0] || 'Öğrenci';
