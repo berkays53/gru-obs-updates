@@ -1,11 +1,11 @@
 {
-  "patchVersion": 2,
+  "patchVersion": 3,
   "minAppVersionCode": 125,
   "maxAppVersionCode": 0,
   "files": {
     "home.html": {
-      "sha256": "b55af1edd04eb451636fd113205e8655e20b2227222d05c81f5dfffb9ac2905e",
-      "size": 248332,
+      "sha256": "f679c3fefe21ea54ba54453f6f0f2529b15e22b7bce124ad9b33b90742ef9138",
+      "size": 247067,
       "url": "https://raw.githubusercontent.com/berkays53/gru-obs-updates/main/web/home.html"
     }
   }
