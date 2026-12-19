@@ -1,13 +1,19 @@
 {
-  "versionCode": 127,
-  "minVersionCode": 127,
-  "versionName": "104.0",
+  "versionCode": 128,
+  "minVersionCode": 128,
+  "versionName": "105.0",
   "force": true,
-  "title": "GRÜ OBS v104.0 Yayınlandı",
-  "apkUrl": "https://github.com/berkays53/gru-obs-updates/releases/download/v104.0/gru-obs-v104.0.apk",
+  "title": "GRÜ OBS v105.0 Yayınlandı",
+  "apkUrl": "https://github.com/berkays53/gru-obs-updates/releases/download/v105.0/gru-obs-v105.0.apk",
   "changelog": [
-    "UİX Tasarıma geçildi",
-    "HOT UPDATE PAKETİ GÜNCELLENDİ",
-    "Uption yenilendi"
+    "Tüm ekranlar Giresun Üniversitesi kurumsal kimliğiyle baştan sona yenilendi (Aydınlık & Koyu tema, 120 FPS arayüz)",
+    "Yeni açılış (splash) animasyonu ve özgün açılış ses efekti eklendi",
+    "Giriş ekranı Güre Yerleşkesi HD görseli ve klavyeye tam uyumlu duyarlı tasarımla yenilendi",
+    "Anasayfa hava durumuna gerçekçi bulut ve doğa olayları eklendi, yan menü öğrenci kartı yenilendi",
+    "Akademik Analiz grafikleri (akıcı trend eğrisi, AKTS kilometre taşları ve harf notu dağılımı) yenilendi",
+    "Ayarlara GANO sansürleme (•.••) eklendi, ayarlar sıraya sokuldu ve Bilgilerim'de doğrudan öğrenci numarası gösterimi sağlandı",
+    "Paralel veri çekimi, arka plan ön-yükleme ve akıllı önbellek motoruyla tüm ekranlar çok daha hızlı açılır hâle getirildi",
+    "Sayfa ve sekmeler arası akıcı geçiş animasyonları ile Türkçe karakter tipografi iyileştirmeleri yapıldı",
+    "Hot Update paketi güncellendi"
   ]
 }
