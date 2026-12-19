@@ -1,13 +1,13 @@
 {
-  "versionCode": 126,
-  "minVersionCode": 126,
-  "versionName": "103.0",
+  "versionCode": 127,
+  "minVersionCode": 127,
+  "versionName": "104.0",
   "force": true,
-  "title": "GRÜ OBS v103.0 Yayınlandı",
-  "apkUrl": "https://github.com/berkays53/gru-obs-updates/releases/download/v103.0/gru-obs-v103.0.apk",
+  "title": "GRÜ OBS v104.0 Yayınlandı",
+  "apkUrl": "https://github.com/berkays53/gru-obs-updates/releases/download/v104.0/gru-obs-v104.0.apk",
   "changelog": [
-    "Kasma, Takılma, Lag ve Bug sorunları çözüldü",
+    "UİX Tasarıma geçildi",
     "HOT UPDATE PAKETİ GÜNCELLENDİ",
-    "Bildirim sistemi blok dersler, mazeret, bütünleme ve devam durumu değişikliklerini takip edecek şekilde yenilendi"
+    "Uption yenilendi"
   ]
 }
