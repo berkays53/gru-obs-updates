@@ -1,18 +1,17 @@
 {
-  "versionCode": 129,
-  "minVersionCode": 129,
-  "versionName": "106.0",
+  "versionCode": 130,
+  "minVersionCode": 130,
+  "versionName": "107.0",
   "force": true,
-  "title": "GRÜ OBS v106.0 Yayınlandı",
-  "apkUrl": "https://github.com/berkays53/gru-obs-updates/releases/download/v106.0/gru-obs-v106.0.apk",
+  "title": "GRÜ OBS v107.0 Yayınlandı",
+  "apkUrl": "https://github.com/berkays53/gru-obs-updates/releases/download/v107.0/gru-obs-v107.0.apk",
   "changelog": [
-    "Akışkan 120Hz damla tasarımlı alt navigasyon barı eklendi (ortada Notlar odağı, sağa/sola kaydırarak geçiş ve soldan çekince açılan yan menü)",
-    "Aydınlık & Koyu temaya otomatik uyumlu 4 yeni modern ana ekran widget'ı eklendi (Günlük Özet, Ders Programı, Yemekhane & QR, Kompakt Hızlı Geçiş)",
-    "Ders programı bildirimleri tam zamanlı alarm motoruna geçirildi — telefon uyku modundayken bile dersten tam 30 dakika önce bildirim gönderir",
-    "Not bildirim motoruna WakeLock koruması, Ayarlar'a Tam Zamanlı Alarm ve Pil Muafiyeti kontrolleri eklendi",
-    "Arka planda bekledikten sonra oturum süresi dolduğunda uyarı verip otomatik giriş ekranına yönlendiren oturum zaman aşımı koruması eklendi",
-    "Akademik Analiz ve Bilgilerim'deki tamamlanan AKTS verileri resmi transkriptle birebir eşitlendi",
-    "Mezuniyet kalan dönem hesabı aktif dönem dersleri ve tüm fakülte/MYO/lisansüstü programlarına (120/240/300/360 AKTS) göre düzeltildi",
+    "Yeni Topluluk Sohbeti (Genel Kampüs Odası) eklendi — yalnızca GRÜ OBS'ye giriş yapan öğrencilerin katılabildiği gerçek zamanlı ortak sohbet alanı",
+    "Topluluk Sohbeti ultra modern Liquid Glass tasarımıyla (Aydınlık & Koyu tema, yüzen cam barlar, 120Hz akıcı arayüz) yenilendi",
+    "Gizlilik koruması: Sohbette yalnızca Ad S. ve bölüm bilgisi görünür; öğrenci numarası, e-posta, şifre ve profil fotoğrafı kesinlikle paylaşılmaz",
+    "Mesajlara ❤️ Kalp, ✅ Tik, 👎 Olumsuz ve 🌸 Çiçek emojileriyle anlık tepki verme özelliği eklendi",
+    "Yönetici duyuruları için fotoğraflı paylaşım (tam ekran büyütme destekli), sohbet kilidi ve gelişmiş moderasyon sistemi eklendi",
+    "Çok katmanlı sunucu güvenliği: imzalı öğrenci doğrulaması, 3 sn anti-spam, link/telefon/kimlik paylaşım filtresi, mesaj şikayet etme ve kullanıcı gizleme",
     "Hot Update paketi güncellendi"
   ]
 }
