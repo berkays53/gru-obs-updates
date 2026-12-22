@@ -1,17 +1,17 @@
 {
-  "versionCode": 130,
-  "minVersionCode": 130,
-  "versionName": "107.0",
+  "versionCode": 131,
+  "minVersionCode": 131,
+  "versionName": "108.0",
   "force": true,
-  "title": "GRÜ OBS v107.0 Yayınlandı",
-  "apkUrl": "https://github.com/berkays53/gru-obs-updates/releases/download/v107.0/gru-obs-v107.0.apk",
+  "title": "GRÜ OBS v108.0 Yayınlandı",
+  "apkUrl": "https://github.com/berkays53/gru-obs-updates/releases/download/v108.0/gru-obs-v108.0.apk",
   "changelog": [
-    "Yeni Topluluk Sohbeti (Genel Kampüs Odası) eklendi — yalnızca GRÜ OBS'ye giriş yapan öğrencilerin katılabildiği gerçek zamanlı ortak sohbet alanı",
-    "Topluluk Sohbeti ultra modern Liquid Glass tasarımıyla (Aydınlık & Koyu tema, yüzen cam barlar, 120Hz akıcı arayüz) yenilendi",
-    "Gizlilik koruması: Sohbette yalnızca Ad S. ve bölüm bilgisi görünür; öğrenci numarası, e-posta, şifre ve profil fotoğrafı kesinlikle paylaşılmaz",
-    "Mesajlara ❤️ Kalp, ✅ Tik, 👎 Olumsuz ve 🌸 Çiçek emojileriyle anlık tepki verme özelliği eklendi",
-    "Yönetici duyuruları için fotoğraflı paylaşım (tam ekran büyütme destekli), sohbet kilidi ve gelişmiş moderasyon sistemi eklendi",
-    "Çok katmanlı sunucu güvenliği: imzalı öğrenci doğrulaması, 3 sn anti-spam, link/telefon/kimlik paylaşım filtresi, mesaj şikayet etme ve kullanıcı gizleme",
-    "Hot Update paketi güncellendi"
+    "Giresun Üniversitesi sunucularında yaşanan SSL/TLS bağlantı hatası kalıcı olarak giderildi; giriş, hava durumu ve sohbet bağlantıları kararlı hale getirildi",
+    "Topluluk Sohbeti yeni Telegram tarzı balon tasarımıyla yenilendi — gönderici adı, rozet ve bölüm bilgisi balon içine bütünleştirildi, sohbet artık daima en güncel mesajdan açılır",
+    "Sağa kaydırarak mesaj yanıtlama (alıntılama) ve anlık yanıt/etiket bildirimleri eklendi; mesajına yanıt geldiğinde veya yönetici seni etiketlediğinde bildirim alırsın",
+    "Mesajların üzerine basılı tutarak 7 farklı emojiyle (❤️ ✅ 👎 🌸 🔥 😂 👏) hızlı tepki verme menüsü eklendi",
+    "Rahatsız Etme (Sessize Alma) listesi eklendi — gizlediğin kullanıcıları tek dokunuşla yönetebilir veya tekrar açabilirsin",
+    "Gelişmiş moderasyon, yavaş mod, karakter sınırı, sabitlenen oda kuralları, üye rozetleri ve sunucu tabanlı süreli/kalıcı yasaklama koruması eklendi",
+    "Güncelleme sonrası bazı cihazlarda yaşanan sohbete bağlanmama sorunu giderildi; alt menüler 60/120 FPS akıcılığa çıkarıldı ve Nexa yazı tipi tüm ekranlarda eşitlendi"
   ]
 }
