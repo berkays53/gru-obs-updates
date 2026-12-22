@@ -1,17 +1,17 @@
 {
-  "versionCode": 131,
-  "minVersionCode": 131,
-  "versionName": "108.0",
+  "versionCode": 132,
+  "minVersionCode": 132,
+  "versionName": "109.0",
   "force": true,
-  "title": "GRÜ OBS v108.0 Yayınlandı",
-  "apkUrl": "https://github.com/berkays53/gru-obs-updates/releases/download/v108.0/gru-obs-v108.0.apk",
+  "title": "GRÜ OBS v109.0 Yayınlandı",
+  "apkUrl": "https://github.com/berkays53/gru-obs-updates/releases/download/v109.0/gru-obs-v109.0.apk",
   "changelog": [
+    "Anlık yüksek öncelikli push bildirim altyapısı eklendi — uygulama kapalıyken bile sohbet yanıtları, yönetici @etiketleri ve yeni uygulama güncellemeleri saniyeler içinde bildirim olarak ulaşır",
+    "Bildirim titreşimi ve ses kanalları (v2) tüm cihazlar için yenilendi — sohbet, not, ders programı ve güncelleme bildirimleri artık sesli ve titreşimli olarak iletilir",
     "Giresun Üniversitesi sunucularında yaşanan SSL/TLS bağlantı hatası kalıcı olarak giderildi; giriş, hava durumu ve sohbet bağlantıları kararlı hale getirildi",
     "Topluluk Sohbeti yeni Telegram tarzı balon tasarımıyla yenilendi — gönderici adı, rozet ve bölüm bilgisi balon içine bütünleştirildi, sohbet artık daima en güncel mesajdan açılır",
-    "Sağa kaydırarak mesaj yanıtlama (alıntılama) ve anlık yanıt/etiket bildirimleri eklendi; mesajına yanıt geldiğinde veya yönetici seni etiketlediğinde bildirim alırsın",
-    "Mesajların üzerine basılı tutarak 7 farklı emojiyle (❤️ ✅ 👎 🌸 🔥 😂 👏) hızlı tepki verme menüsü eklendi",
-    "Rahatsız Etme (Sessize Alma) listesi eklendi — gizlediğin kullanıcıları tek dokunuşla yönetebilir veya tekrar açabilirsin",
+    "Sağa kaydırarak mesaj yanıtlama (alıntılama), basılı tutarak 7 farklı emojiyle (❤️ ✅ 👎 🌸 🔥 😂 👏) hızlı tepki verme ve Rahatsız Etme (sessize alma) listesi eklendi",
     "Gelişmiş moderasyon, yavaş mod, karakter sınırı, sabitlenen oda kuralları, üye rozetleri ve sunucu tabanlı süreli/kalıcı yasaklama koruması eklendi",
-    "Güncelleme sonrası bazı cihazlarda yaşanan sohbete bağlanmama sorunu giderildi; alt menüler 60/120 FPS akıcılığa çıkarıldı ve Nexa yazı tipi tüm ekranlarda eşitlendi"
+    "Güncelleme sonrası bazı cihazlarda yaşanan sohbete bağlanmama sorunu giderildi; alt menüler 60/120 FPS akıcılığa çıkarıldı ve kurumsal Nexa yazı tipi sohbet ekranında doğrudan APK içinden yüklenecek şekilde kalıcı olarak düzeltildi"
   ]
 }
