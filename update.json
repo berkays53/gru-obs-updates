@@ -1,17 +1,16 @@
 {
-  "versionCode": 132,
-  "minVersionCode": 132,
-  "versionName": "109.0",
+  "versionCode": 133,
+  "minVersionCode": 133,
+  "versionName": "110.0",
   "force": true,
-  "title": "GRÜ OBS v109.0 Yayınlandı",
-  "apkUrl": "https://github.com/berkays53/gru-obs-updates/releases/download/v109.0/gru-obs-v109.0.apk",
+  "title": "GRÜ OBS v110.0 Yayınlandı",
+  "apkUrl": "https://github.com/berkays53/gru-obs-updates/releases/download/v110.0/gru-obs-v110.0.apk",
   "changelog": [
-    "Anlık yüksek öncelikli push bildirim altyapısı eklendi — uygulama kapalıyken bile sohbet yanıtları, yönetici @etiketleri ve yeni uygulama güncellemeleri saniyeler içinde bildirim olarak ulaşır",
-    "Bildirim titreşimi ve ses kanalları (v2) tüm cihazlar için yenilendi — sohbet, not, ders programı ve güncelleme bildirimleri artık sesli ve titreşimli olarak iletilir",
-    "Giresun Üniversitesi sunucularında yaşanan SSL/TLS bağlantı hatası kalıcı olarak giderildi; giriş, hava durumu ve sohbet bağlantıları kararlı hale getirildi",
-    "Topluluk Sohbeti yeni Telegram tarzı balon tasarımıyla yenilendi — gönderici adı, rozet ve bölüm bilgisi balon içine bütünleştirildi, sohbet artık daima en güncel mesajdan açılır",
-    "Sağa kaydırarak mesaj yanıtlama (alıntılama), basılı tutarak 7 farklı emojiyle (❤️ ✅ 👎 🌸 🔥 😂 👏) hızlı tepki verme ve Rahatsız Etme (sessize alma) listesi eklendi",
-    "Gelişmiş moderasyon, yavaş mod, karakter sınırı, sabitlenen oda kuralları, üye rozetleri ve sunucu tabanlı süreli/kalıcı yasaklama koruması eklendi",
-    "Güncelleme sonrası bazı cihazlarda yaşanan sohbete bağlanmama sorunu giderildi; alt menüler 60/120 FPS akıcılığa çıkarıldı ve kurumsal Nexa yazı tipi sohbet ekranında doğrudan APK içinden yüklenecek şekilde kalıcı olarak düzeltildi"
+    "Çoklu sohbet odaları eklendi — Genel Kampüs Odası, yalnızca kendi bölüm arkadaşlarının görebildiği izole Bölümüm odası ve tüm öğrencilere açık Kayıp Eşya odası",
+    "Yemek Menüsü ekranı yenilendi — günün yemeğine 5 yıldız puan verme/silme, Beğenmedim • Orta • Beğendim yatay beğenilme oranı çubuğu ve yalnızca ilk adın ile puanının göründüğü düzenlenebilir günlük görüş paylaşımı eklendi",
+    "Sohbette mesaj düzenleme özelliği eklendi — tüm öğrenciler kendi mesajlarını anında düzenleyebilir; ayrıca canlı yüzdeli anketler ve oda bazlı sabitlenen mesaj şeridi eklendi",
+    "8 dil desteği eklendi — Ayarlar ekranından Türkçe (varsayılan), İngilizce, Azerbaycanca, Rusça, Arapça, Farsça, Kazakça ve Endonezce arasında anında geçiş yapılabilir",
+    "Topluluk Sohbeti tasarımı yenilendi — Royal Navy kurumsal üst başlık, dengelenmiş Nexa Regular/Bold tipografi, odak vurgulu modern mesaj aksiyon menüsü ve 2 kat daha hızlı geçmiş mesaj yükleme optimizasyonu eklendi",
+    "Gelişmiş oda yönetimi ve güvenlik: tüm odalarda geçerli otomatik küfür/argo filtresi, oda bazlı bağımsız yavaş mod, kilit, canlı sohbet arka planı (renk/fotoğraf) ve yalnızca sohbete özel ekran görüntüsü/kopyalama koruması eklendi"
   ]
 }
