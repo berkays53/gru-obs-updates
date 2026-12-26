@@ -1,16 +1,16 @@
 {
-  "versionCode": 133,
-  "minVersionCode": 133,
-  "versionName": "110.0",
+  "versionCode": 134,
+  "minVersionCode": 134,
+  "versionName": "111.0",
   "force": true,
-  "title": "GRÜ OBS v110.0 Yayınlandı",
-  "apkUrl": "https://github.com/berkays53/gru-obs-updates/releases/download/v110.0/gru-obs-v110.0.apk",
+  "title": "GRÜ OBS v111.0 Yayınlandı",
+  "apkUrl": "https://github.com/berkays53/gru-obs-updates/releases/download/v111.0/gru-obs-v111.0.apk",
   "changelog": [
-    "Çoklu sohbet odaları eklendi — Genel Kampüs Odası, yalnızca kendi bölüm arkadaşlarının görebildiği izole Bölümüm odası ve tüm öğrencilere açık Kayıp Eşya odası",
-    "Yemek Menüsü ekranı yenilendi — günün yemeğine 5 yıldız puan verme/silme, Beğenmedim • Orta • Beğendim yatay beğenilme oranı çubuğu ve yalnızca ilk adın ile puanının göründüğü düzenlenebilir günlük görüş paylaşımı eklendi",
-    "Sohbette mesaj düzenleme özelliği eklendi — tüm öğrenciler kendi mesajlarını anında düzenleyebilir; ayrıca canlı yüzdeli anketler ve oda bazlı sabitlenen mesaj şeridi eklendi",
-    "8 dil desteği eklendi — Ayarlar ekranından Türkçe (varsayılan), İngilizce, Azerbaycanca, Rusça, Arapça, Farsça, Kazakça ve Endonezce arasında anında geçiş yapılabilir",
-    "Topluluk Sohbeti tasarımı yenilendi — Royal Navy kurumsal üst başlık, dengelenmiş Nexa Regular/Bold tipografi, odak vurgulu modern mesaj aksiyon menüsü ve 2 kat daha hızlı geçmiş mesaj yükleme optimizasyonu eklendi",
-    "Gelişmiş oda yönetimi ve güvenlik: tüm odalarda geçerli otomatik küfür/argo filtresi, oda bazlı bağımsız yavaş mod, kilit, canlı sohbet arka planı (renk/fotoğraf) ve yalnızca sohbete özel ekran görüntüsü/kopyalama koruması eklendi"
+    "Yönetici Sesli Arama özelliği eklendi — sohbete katılmış öğrencilerle gerçek zamanlı sesli görüşme yapılabilir; uygulama kapalıyken bile zil sesi ve Cevapla/Reddet ekranıyla çalar, mikrofon izni yalnızca görüşme anında istenir",
+    "Topluluk Sohbeti etkileşimleri yenilendi — WhatsApp tarzı üst mesaj işlem çubuğu (yanıtla, favorile, düzenle, kopyala, sil), mesaja kimlerin ifade bıraktığını görme, canlı \"yazıyor...\" göstergesi ve anlık ifade bildirimleri eklendi",
+    "Gerçek siyah Dark Mod eklendi — koyu temada sayfalar arası geçişlerdeki beyaz parlamalar tamamen giderildi, telefon geri tuşu artık önce açık menü ve pencereleri kapatır",
+    "Yemek Menüsü ekranı geliştirildi — günün menüsünü tek dokunuşla temiz görsel (PNG) kartı olarak paylaşma özelliği eklendi ve beğenilme oranı çubuğu tüm ekran boyutlarına uyumlu (responsive) hale getirildi",
+    "SmartPay hesap güvenliği güçlendirildi — farklı bir öğrenci hesabına geçildiğinde SmartPay oturumu ve bakiyesi artık tamamen ayrı tutulur",
+    "Sohbet bağlantısı ve arayüz hızı tüm cihazlarda 60/120 FPS akıcılığa çıkarıldı — sohbete çok daha hızlı bağlanma, klavye açıldığında son mesajın görünür kalması, mesaj gölge düzeltmeleri, çift etiket bildirimi giderimi, dinamik güncelleme tarihi ve mevsimsel kar yağışı efekti eklendi"
   ]
 }
