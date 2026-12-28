@@ -1,16 +1,16 @@
 {
-  "versionCode": 134,
-  "minVersionCode": 134,
-  "versionName": "111.0",
+  "versionCode": 135,
+  "minVersionCode": 135,
+  "versionName": "112.0",
   "force": true,
-  "title": "GRÜ OBS v111.0 Yayınlandı",
-  "apkUrl": "https://github.com/berkays53/gru-obs-updates/releases/download/v111.0/gru-obs-v111.0.apk",
+  "title": "GRÜ OBS v112.0 Yayınlandı",
+  "apkUrl": "https://github.com/berkays53/gru-obs-updates/releases/download/v112.0/gru-obs-v112.0.apk",
   "changelog": [
-    "Yönetici Sesli Arama özelliği eklendi — sohbete katılmış öğrencilerle gerçek zamanlı sesli görüşme yapılabilir; uygulama kapalıyken bile zil sesi ve Cevapla/Reddet ekranıyla çalar, mikrofon izni yalnızca görüşme anında istenir",
-    "Topluluk Sohbeti etkileşimleri yenilendi — WhatsApp tarzı üst mesaj işlem çubuğu (yanıtla, favorile, düzenle, kopyala, sil), mesaja kimlerin ifade bıraktığını görme, canlı \"yazıyor...\" göstergesi ve anlık ifade bildirimleri eklendi",
-    "Gerçek siyah Dark Mod eklendi — koyu temada sayfalar arası geçişlerdeki beyaz parlamalar tamamen giderildi, telefon geri tuşu artık önce açık menü ve pencereleri kapatır",
-    "Yemek Menüsü ekranı geliştirildi — günün menüsünü tek dokunuşla temiz görsel (PNG) kartı olarak paylaşma özelliği eklendi ve beğenilme oranı çubuğu tüm ekran boyutlarına uyumlu (responsive) hale getirildi",
-    "SmartPay hesap güvenliği güçlendirildi — farklı bir öğrenci hesabına geçildiğinde SmartPay oturumu ve bakiyesi artık tamamen ayrı tutulur",
-    "Sohbet bağlantısı ve arayüz hızı tüm cihazlarda 60/120 FPS akıcılığa çıkarıldı — sohbete çok daha hızlı bağlanma, klavye açıldığında son mesajın görünür kalması, mesaj gölge düzeltmeleri, çift etiket bildirimi giderimi, dinamik güncelleme tarihi ve mevsimsel kar yağışı efekti eklendi"
+    "UBS Mesaj Kutusu eklendi — akademisyenlerden ve dekanlıklardan gelen resmi mesajları Tümü, Okunmamış ve Okunan filtreleriyle doğrudan uygulama içinden okuyabilirsin",
+    "Müfredat & Kalan Dersler ekranı eklendi — yarıyıl bazlı tamamlanan, başarısız ve kalan derslerini, mezuniyet yüzdesini ve AKTS ilerlemeni tek ekrandan takip et",
+    "Fakülte Duyuruları & Haberleri eklendi — okuduğun bölümün bağlı olduğu fakülte otomatik algılanır ve fakültene özel duyuru ile haberler doğrudan menüden listelenir",
+    "Uygulama içi Haber ve Duyuru Okuyucu yenilendi — artık tarayıcıya gitmeden haber ve duyuruları uygulama içinde okuyabilir, içerik fotoğraflarını tam sığdırılmış modern slider ile çok daha hızlı görüntüleyebilirsin",
+    "Bilgilerim ekranı genişletildi — UBS'den çekilen tüm ek öğrenci, danışman ve eğitim bilgileri eklendi; çift e-posta görünme hatası giderildi",
+    "Arayüz ve geçiş akıcılığı iyileştirildi — Koyu/Açık tema değiştirirken sayfanın baştan yüklenmesi kaldırıldı; menü, sayfa ve alt navigasyon barı geçişleri pürüzsüzleştirildi, haber kartı gölge kesilmeleri ile Topluluk menüsünün navigasyon altında kalma sorunu düzeltildi ve Geliştirici Hakkında bölümü Ayarlar ekranına taşındı"
   ]
 }
