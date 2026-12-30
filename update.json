@@ -1,16 +1,16 @@
 {
-  "versionCode": 135,
-  "minVersionCode": 135,
-  "versionName": "112.0",
+  "versionCode": 136,
+  "minVersionCode": 136,
+  "versionName": "113.0",
   "force": true,
-  "title": "GRÜ OBS v112.0 Yayınlandı",
-  "apkUrl": "https://github.com/berkays53/gru-obs-updates/releases/download/v112.0/gru-obs-v112.0.apk",
+  "title": "GRÜ OBS v113.0 Yayınlandı",
+  "apkUrl": "https://github.com/berkays53/gru-obs-updates/releases/download/v113.0/gru-obs-v113.0.apk",
   "changelog": [
-    "UBS Mesaj Kutusu eklendi — akademisyenlerden ve dekanlıklardan gelen resmi mesajları Tümü, Okunmamış ve Okunan filtreleriyle doğrudan uygulama içinden okuyabilirsin",
-    "Müfredat & Kalan Dersler ekranı eklendi — yarıyıl bazlı tamamlanan, başarısız ve kalan derslerini, mezuniyet yüzdesini ve AKTS ilerlemeni tek ekrandan takip et",
-    "Fakülte Duyuruları & Haberleri eklendi — okuduğun bölümün bağlı olduğu fakülte otomatik algılanır ve fakültene özel duyuru ile haberler doğrudan menüden listelenir",
-    "Uygulama içi Haber ve Duyuru Okuyucu yenilendi — artık tarayıcıya gitmeden haber ve duyuruları uygulama içinde okuyabilir, içerik fotoğraflarını tam sığdırılmış modern slider ile çok daha hızlı görüntüleyebilirsin",
-    "Bilgilerim ekranı genişletildi — UBS'den çekilen tüm ek öğrenci, danışman ve eğitim bilgileri eklendi; çift e-posta görünme hatası giderildi",
-    "Arayüz ve geçiş akıcılığı iyileştirildi — Koyu/Açık tema değiştirirken sayfanın baştan yüklenmesi kaldırıldı; menü, sayfa ve alt navigasyon barı geçişleri pürüzsüzleştirildi, haber kartı gölge kesilmeleri ile Topluluk menüsünün navigasyon altında kalma sorunu düzeltildi ve Geliştirici Hakkında bölümü Ayarlar ekranına taşındı"
+    "Giriş ekranı tamamen yenilendi — yüksek çözünürlüklü Giresun Üniversitesi mührü, Nexa Bold başlık, kendiliğinden ve dokununca yayılan parıltı efektleri, animasyonlu renk geçişli arka plan, Optik Glassium form tasarımı ve modern titreşimli uyarı kutucukları eklendi",
+    "Her telefona uyumlu akıllı klavye motoru eklendi — Giriş ve SmartPay ekranlarında form artık telefonun ekran ve klavye boyutuna göre tam gereken kadar pürüzsüz animasyonla yukarı kayıyor, klavye kapanınca takılmadan eski konumuna dönüyor",
+    "Yandan açılır menü yenilendi — 3 kurumsal renkli yaprak yaprak açılış/kapanış animasyonu, sağ kenarda 3 renkli dokunmatik çentik ve en düşük donanımlı cihazlarda bile sabit 60+ FPS akıcılık sağlayan saf GPU mimarisi eklendi",
+    "Anasayfa hava durumu ve görsel detaylar iyileştirildi — hava durumu kartına buzlu cam (Glassium) çerçeve eklendi, koyu mod yağmur taşma hatası ile kaydırırken yağmurun kesilmesi giderildi; üst kısayol simgelerinin kaybolma sorunu ve üst bar buton hizalamaları düzeltildi",
+    "Alt navigasyon barı ve sayfa geçişleri pürüzsüzleştirildi — ortadaki Notlar küresi Liquid Glass görünümüyle yenilenip üst kesilme ve alt boşluk sorunları giderildi; tüm alt sayfalardaki üst bar ile kubbe renk geçişleri bütünleştirildi",
+    "Fakülte Duyuruları, Kampüs Keşfet ve açılış ekranı düzeltildi — fakülte duyurularında tarih yerine gerçek başlık ve 2 satır içerik özeti gösterilir hale getirildi, Kampüs Keşfet kartlarına özel vektörel görseller eklenip filtre gölge kesilmesi ile açılıştaki 1 saniyelik video oynat simgesi kaldırıldı"
   ]
 }
