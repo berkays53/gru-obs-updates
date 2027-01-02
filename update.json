@@ -1,10 +1,10 @@
 {
-  "versionCode": 136,
-  "minVersionCode": 136,
-  "versionName": "113.0",
+  "versionCode": 137,
+  "minVersionCode": 137,
+  "versionName": "114.0",
   "force": true,
-  "title": "GRÜ OBS v113.0 Yayınlandı",
-  "apkUrl": "https://github.com/berkays53/gru-obs-updates/releases/download/v113.0/gru-obs-v113.0.apk",
+  "title": "GRÜ OBS v114.0 Yayınlandı",
+  "apkUrl": "https://github.com/berkays53/gru-obs-updates/releases/download/v114.0/gru-obs-v114.0.apk",
   "changelog": [
     "Giriş ekranı tamamen yenilendi — yüksek çözünürlüklü Giresun Üniversitesi mührü, Nexa Bold başlık, kendiliğinden ve dokununca yayılan parıltı efektleri, animasyonlu renk geçişli arka plan, Optik Glassium form tasarımı ve modern titreşimli uyarı kutucukları eklendi",
     "Her telefona uyumlu akıllı klavye motoru eklendi — Giriş ve SmartPay ekranlarında form artık telefonun ekran ve klavye boyutuna göre tam gereken kadar pürüzsüz animasyonla yukarı kayıyor, klavye kapanınca takılmadan eski konumuna dönüyor",
